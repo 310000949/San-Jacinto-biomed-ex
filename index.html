@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Jacinto Environmental Health Factors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F4F1EC; --surface: #FFFFFF; --text: #1C1C1C; --muted: #5A5A5A; --border: #DDD9D0;
+      --green: #2A5C3F; --green-light: #E8F2EC; --amber: #B5600A; --amber-light: #FDF0E2;
+      --red: #9B2335; --red-light: #FBEAEC; --blue: #1A3D6E; --blue-light: #E6EDF7;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { background: var(--green); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+    .nav-brand { font-family: 'DM Serif Display', serif; color: #fff; font-size: 1rem; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.825rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .hero { background: var(--green); color: #fff; padding: 80px 2rem 72px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 48px; background: var(--bg); clip-path: ellipse(55% 100% at 50% 100%); }
+    .hero-inner { max-width: 800px; margin: 0 auto; }
+    .hero-tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 50px; margin-bottom: 1.25rem; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; font-weight: 400; }
+    .hero h1 em { font-style: italic; }
+    .hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 560px; line-height: 1.7; margin-bottom: 2rem; }
+    .hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; }
+    .hero-meta-item span:first-child { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .hero-meta-item span:last-child { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 56px 0 0; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .section-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .section-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; font-weight: 400; }
+    .intro-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-top: 2rem; }
+    .intro-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1rem; }
+    .intro-card p:last-child { margin-bottom: 0; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { border-radius: 14px; padding: 1.25rem 1.5rem; border: 1px solid transparent; }
+    .stat-card.green { background: var(--green-light); border-color: #B8D9C5; }
+    .stat-card.amber { background: var(--amber-light); border-color: #F0CFA0; }
+    .stat-card.red { background: var(--red-light); border-color: #F0B8C0; }
+    .stat-card.blue { background: var(--blue-light); border-color: #B8CCEB; }
+    .stat-number { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1; margin-bottom: 0.25rem; }
+    .stat-card.green .stat-number { color: var(--green); }
+    .stat-card.amber .stat-number { color: var(--amber); }
+    .stat-card.red .stat-number { color: var(--red); }
+    .stat-card.blue .stat-number { color: var(--blue); }
+    .stat-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .factor-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1.25rem; }
+    .factor-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .factor-badge { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 50px; }
+    .badge-red { background: var(--red-light); color: var(--red); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .factor-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; }
+    .factor-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 0.75rem; }
+    .factor-card p:last-child { margin-bottom: 0; }
+    .health-effects { background: var(--bg); border-radius: 10px; padding: 1rem 1.25rem; margin-top: 0.75rem; }
+    .health-effects-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .health-effects ul { padding-left: 1.1rem; }
+    .health-effects li { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .aqi-scale { display: flex; border-radius: 10px; overflow: hidden; margin: 1rem 0; font-size: 0.72rem; font-weight: 600; }
+    .aqi-scale div { flex: 1; padding: 0.5rem 0.25rem; text-align: center; color: #fff; }
+    .aqi-good { background: #00C853; color: #1a3a00 !important; }
+    .aqi-moderate { background: #FFD600; color: #4a3a00 !important; }
+    .aqi-usg { background: #FF6D00; }
+    .aqi-unhealthy { background: #D50000; outline: 3px solid #fff; box-shadow: 0 0 0 3px #1C1C1C; position: relative; z-index: 1; }
+    .aqi-very { background: #7B1FA2; }
+    .aqi-hazard { background: #37001C; }
+    .ej-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .ej-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+    .ej-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .ej-card h4 { font-family: 'DM Serif Display', serif; font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .ej-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .sources-list { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem 2rem; }
+    .sources-list h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 1rem; color: var(--muted); }
+    .sources-list ol { padding-left: 1.25rem; }
+    .sources-list li { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; line-height: 1.6; }
+    .sources-list a { color: var(--green); }
+    footer { background: var(--text); color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 0.8rem; margin-top: 80px; }
+    footer strong { color: rgba(255,255,255,0.8); }
+  </style>
+</head>
+<body>
+<nav>
+  <span class="nav-brand">San Jacinto Environmental Health</span>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#air">Air Quality</a></li>
+    <li><a href="#water">Water</a></li>
+    <li><a href="#ej">Env. Justice</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Biomedical Research Project</div>
+    <h1>Environmental Health Factors<br><em>in San Jacinto, California</em></h1>
+    <p>An examination of the air quality, water safety, geographic, and socioeconomic factors that shape the health of residents in San Jacinto, Riverside County.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Location</span><span>San Jacinto, CA — Riverside County</span></div>
+      <div class="hero-meta-item"><span>Population</span><span>~35,000 residents</span></div>
+      <div class="hero-meta-item"><span>Elevation</span><span>~1,560 ft (475 m)</span></div>
+      <div class="hero-meta-item"><span>Region</span><span>Inland Empire / South Coast Basin</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background:#E8F2EC;">🗺️</div>
+      <h2>Geographic Overview</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card red"><div class="stat-number">154</div><div class="stat-label">Typical AQI (Unhealthy range)</div></div>
+      <div class="stat-card amber"><div class="stat-number">11.8×</div><div class="stat-label">Over WHO PM2.5 Guideline</div></div>
+      <div class="stat-card blue"><div class="stat-number">780</div><div class="stat-label">Sq. Miles in Watershed</div></div>
+      <div class="stat-card green"><div class="stat-number">10,834</div><div class="stat-label">Ft — Mt. San Jacinto Peak</div></div>
+    </div>
+    <div class="intro-card">
+      <p>San Jacinto is a city of approximately 35,000 people located in the San Jacinto Valley in western Riverside County, California. It sits at roughly 1,560 feet elevation, surrounded by the San Jacinto Mountains to the east and the Badlands to the west. The city shares the valley with its neighbor Hemet.</p>
+      <p>The geography of San Jacinto creates a natural bowl effect that traps air pollutants. Located within California's South Coast Air Basin — one of the most polluted airsheds in the United States — San Jacinto regularly experiences elevated levels of particulate matter (PM2.5) and ground-level ozone. Pollution from the Los Angeles basin is frequently pushed eastward by prevailing winds and becomes trapped against the surrounding mountains.</p>
+      <p>The San Jacinto River runs through the valley, feeding into Canyon Lake and Lake Elsinore. The watershed covers 780 square miles of western Riverside County and has been the subject of water quality restoration efforts over the past two decades by the Lake Elsinore and San Jacinto Watersheds Authority (LESJWA).</p>
+    </div>
+  </section>
+
+  <section id="air">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FBEAEC;">🌫️</div>
+      <h2>Air Quality</h2>
+    </div>
+
+    <div class="factor-card">
+      <div class="factor-card-header">
+        <span class="factor-badge badge-red">HIGH RISK</span>
+        <h3>Particulate Matter (PM2.5 & PM10)</h3>
+      </div>
+      <p>Particulate matter is San Jacinto's most serious air quality concern. PM2.5 refers to fine particles 2.5 micrometers or smaller — small enough to penetrate deep into the lungs and enter the bloodstream. Air monitoring data shows PM2.5 concentrations regularly exceeding both federal EPA standards and World Health Organization guidelines, sometimes reaching nearly <strong>12 times the WHO annual guideline value</strong>.</p>
+      <p>Sources of PM2.5 in the region include vehicle emissions from nearby corridors (SR-79, I-215), construction activity, agricultural operations, and windblown desert dust. During certain weather patterns, pollution originating from the greater Los Angeles basin is also transported into the valley and trapped by the mountains.</p>
+      <div class="health-effects">
+        <div class="health-effects-title">Health Effects</div>
+        <ul>
+          <li>Aggravated asthma and chronic respiratory disease</li>
+          <li>Reduced lung function, especially in children</li>
+          <li>Increased risk of cardiovascular disease and heart attack</li>
+          <li>Premature death in people with pre-existing heart or lung disease</li>
+          <li>Irritation of eyes, nose, and throat</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="factor-card">
+      <div class="factor-card-header">
+        <span class="factor-badge badge-amber">MODERATE–HIGH RISK</span>
+        <h3>Ground-Level Ozone (O₃)</h3>
+      </div>
+      <p>San Jacinto is part of the South Coast Air Quality Management District (SCAQMD), which oversees one of the most ozone-polluted regions in the United States. Ozone is not directly emitted — it forms when nitrogen oxides (NOₓ) and volatile organic compounds (VOCs) react in sunlight. The hot, sunny climate of the Inland Empire creates ideal conditions for ozone formation.</p>
+      <p>Ozone levels peak in summer months. The valley's geography traps ozone-forming pollutants from both local vehicle traffic and the broader Los Angeles basin, creating a compounded exposure risk for residents.</p>
+      <div class="health-effects">
+        <div class="health-effects-title">Health Effects</div>
+        <ul>
+          <li>Shortness of breath, chest pain, and throat irritation</li>
+          <li>Worsening of asthma, bronchitis, and emphysema</li>
+          <li>Increased susceptibility to respiratory infections</li>
+          <li>Chronic lung inflammation and permanent lung tissue damage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="factor-card">
+      <div class="factor-card-header">
+        <span class="factor-badge badge-amber">REFERENCE</span>
+        <h3>AQI Scale — Where San Jacinto Typically Falls</h3>
+      </div>
+      <p>The Air Quality Index (AQI) translates pollution levels into a 0–500 scale. San Jacinto frequently records values in the <strong>"Unhealthy"</strong> range (151–200), particularly in summer months. Sensitive groups including children, the elderly, and those with asthma face health risks even on moderate-AQI days.</p>
+      <div class="aqi-scale">
+        <div class="aqi-good">Good<br>0–50</div>
+        <div class="aqi-moderate">Moderate<br>51–100</div>
+        <div class="aqi-usg">USG<br>101–150</div>
+        <div class="aqi-unhealthy">Unhealthy ◀<br>151–200</div>
+        <div class="aqi-very">Very<br>201–300</div>
+        <div class="aqi-hazard">Hazardous<br>301+</div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted);">Source: IQAir monitoring station, San Jacinto, CA. USG = Unhealthy for Sensitive Groups.</p>
+    </div>
+  </section>
+
+  <section id="water">
+    <div class="section-header">
+      <div class="section-icon" style="background:#E6EDF7;">💧</div>
+      <h2>Water Quality & Access</h2>
+    </div>
+
+    <div class="factor-card">
+      <div class="factor-card-header">
+        <span class="factor-badge badge-blue">ONGOING MONITORING</span>
+        <h3>San Jacinto River Watershed</h3>
+      </div>
+      <p>The San Jacinto River Watershed covers 780 square miles of western Riverside County. The river originates in the San Jacinto Mountains, flows westward through the city, and eventually drains into Canyon Lake and Lake Elsinore. Over the past two decades, significant restoration work by the Lake Elsinore and San Jacinto Watersheds Authority (LESJWA) has produced measurable improvements in water quality and wildlife habitat in the connected lakes.</p>
+      <p>Despite progress, the watershed continues to face pressure from urban stormwater runoff, population growth, and agricultural activity in the surrounding region. Nutrient loading from landscaping and agriculture can trigger algal blooms in downstream lakes, some of which produce toxins harmful to humans and animals.</p>
+      <div class="health-effects">
+        <div class="health-effects-title">Key Water Concerns</div>
+        <ul>
+          <li>Urban runoff carrying bacteria, heavy metals, and chemical contaminants</li>
+          <li>Nutrient loading (nitrogen and phosphorus) triggering harmful algal blooms</li>
+          <li>Algal toxins — can cause skin rashes, gastrointestinal illness, and liver damage</li>
+          <li>Groundwater contamination from historical land uses and septic systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="factor-card">
+      <div class="factor-card-header">
+        <span class="factor-badge badge-amber">ENVIRONMENTAL JUSTICE CONCERN</span>
+        <h3>Drinking Water Equity</h3>
+      </div>
+      <p>Research across California consistently finds that low-income and minority communities face a greater likelihood of drinking water quality violations. Community water systems serving higher proportions of lower-income and Hispanic residents have been found to carry higher nitrate concentrations and greater odds of maximum contaminant level violations for arsenic.</p>
+      <p>San Jacinto, designated as a <strong>Disadvantaged Community (DAC)</strong> under California's SB 535 framework, faces these structural risks. Smaller water systems often lack the financial capacity for infrastructure upgrades or advanced treatment, leaving residents more exposed to contaminants.</p>
+      <div class="health-effects">
+        <div class="health-effects-title">Contaminants of Concern (Regional)</div>
+        <ul>
+          <li><strong>Nitrates</strong> — from agricultural fertilizer; linked to methemoglobinemia ("blue baby syndrome") in infants</li>
+          <li><strong>Arsenic</strong> — naturally occurring in some Inland Empire groundwater; a known carcinogen</li>
+          <li><strong>Hexavalent chromium (Cr-VI)</strong> — detected in some Southern California water sources; carcinogenic</li>
+          <li><strong>PFAS</strong> — "forever chemicals" found in some Riverside County groundwater sources</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ej">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FDF0E2;">⚖️</div>
+      <h2>Environmental Justice Factors</h2>
+    </div>
+    <div class="factor-card" style="margin-bottom:1.25rem;">
+      <p>Environmental justice examines whether environmental risks are distributed equitably across communities regardless of race, income, or ethnicity. San Jacinto presents a compelling case study. Designated as a <strong>Disadvantaged Community (DAC)</strong> under California's SB 535 framework, the city faces compounding environmental burdens combined with limited institutional resources to address them. California's CalEnviroScreen 4.0 tool — the state standard for identifying these communities — flags San Jacinto as a high-burden area.</p>
+    </div>
+    <div class="ej-grid">
+      <div class="ej-card"><div class="ej-card-icon">🏘️</div><h4>Socioeconomic Vulnerability</h4><p>San Jacinto has a median household income significantly below the California state median. Higher poverty rates limit residents' ability to seek care for pollution-related illness or to relocate away from environmental hazards.</p></div>
+      <div class="ej-card"><div class="ej-card-icon">👶</div><h4>Children's Health Risk</h4><p>Children are disproportionately harmed by air pollution. Developing lungs and nervous systems are far more vulnerable to PM2.5 and ozone. Elevated childhood asthma rates are a documented concern across the Inland Empire region.</p></div>
+      <div class="ej-card"><div class="ej-card-icon">🌡️</div><h4>Cumulative Exposure Burden</h4><p>Residents may face multiple stressors simultaneously — poor air quality, water quality concerns, heat island effects, and limited green space. This cumulative burden compounds health risks beyond what any single factor would cause.</p></div>
+      <div class="ej-card"><div class="ej-card-icon">🏥</div><h4>Healthcare Access</h4><p>The Inland Empire is historically underserved by healthcare infrastructure relative to coastal counties. Fewer specialists, lower insurance rates, and limited facilities worsen health outcomes tied to environmental exposures.</p></div>
+      <div class="ej-card"><div class="ej-card-icon">🌿</div><h4>Green Space & Urban Heat</h4><p>Lower-income neighborhoods often have less tree canopy and fewer parks, intensifying the urban heat island effect. Extreme heat accelerates ozone formation, creating a compounding feedback loop of worsening air quality.</p></div>
+      <div class="ej-card"><div class="ej-card-icon">📋</div><h4>CalEnviroScreen Designation</h4><p>California's CalEnviroScreen 4.0 identifies San Jacinto as a high-burden community. This designation qualifies the city for priority environmental justice funding under state laws SB 535 and AB 1550.</p></div>
+    </div>
+  </section>
+
+  <section id="sources" style="padding-bottom: 0;">
+    <div class="section-header">
+      <div class="section-icon" style="background:#F4F1EC; border:1px solid var(--border);">📚</div>
+      <h2>Sources & References</h2>
+    </div>
+    <div class="sources-list">
+      <h3>Data & Research References</h3>
+      <ol>
+        <li>IQAir. <em>San Jacinto Air Quality Index (AQI) and Air Pollution.</em> <a href="https://www.iqair.com/us/usa/california/san-jacinto" target="_blank">iqair.com</a></li>
+        <li>South Coast Air Quality Management District (SCAQMD). <em>Air Quality in the South Coast Air Basin.</em> <a href="https://www.aqmd.gov" target="_blank">aqmd.gov</a></li>
+        <li>Lake Elsinore and San Jacinto Watersheds Authority. <em>San Jacinto River Watershed Overview.</em> <a href="https://mywatersheds.com" target="_blank">mywatersheds.com</a></li>
+        <li>California EPA / OEHHA. <em>CalEnviroScreen 4.0.</em> <a href="https://oehha.ca.gov/calenviroscreen" target="_blank">oehha.ca.gov</a></li>
+        <li>City of San Jacinto. <em>CEQA Environmental Documents.</em> <a href="https://www.sanjacintoca.gov" target="_blank">sanjacintoca.gov</a></li>
+        <li>Balazs, C. et al. (2011). <em>Social Disparities in Nitrate-Contaminated Drinking Water in California's San Joaquin Valley.</em> Environmental Health Perspectives. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3230390/" target="_blank">NIH/PMC</a></li>
+        <li>City of Hemet. <em>Environmental Justice Element 2021–2030.</em> <a href="https://www.hemetca.gov" target="_blank">hemetca.gov</a></li>
+        <li>U.S. EPA. <em>South Coast Air Basin — California Air Quality.</em> <a href="https://www.epa.gov" target="_blank">epa.gov</a></li>
+        <li>California Air Resources Board (CARB). <em>Ambient Air Quality Standards.</em> <a href="https://ww2.arb.ca.gov" target="_blank">arb.ca.gov</a></li>
+        <li>AccuWeather. <em>San Jacinto, CA Air Quality Index.</em> <a href="https://www.accuweather.com/en/us/san-jacinto/92583/air-quality-index/337230" target="_blank">accuweather.com</a></li>
+      </ol>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>San Jacinto Environmental Health Factors</strong><br>
+  Biomedical Research Project &middot; San Jacinto Unified School District &middot; 2025&ndash;2026
+</footer>
+</body>
+</html>
